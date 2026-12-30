@@ -1,0 +1,16 @@
+import puppeteer from 'puppeteer-core';
+import path from 'path'; import fs from 'fs'; import http from 'http'; import { fileURLToPath } from 'url';
+const __dirname = path.dirname(fileURLToPath(import.meta.url)); const root = path.resolve(__dirname, '..');
+const MIME={'.js':'text/javascript','.html':'text/html','.woff2':'font/woff2'};
+const server=http.createServer((req,res)=>{const u=decodeURIComponent(req.url.split('?')[0]);const f=path.join(root,'video',u==='/'?'index.html':u);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404);res.end('nf '+u);return;}res.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
+await new Promise(r=>server.listen(0,'127.0.0.1',r)); const port=server.address().port;
+const browser=await puppeteer.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new',args:['--use-gl=angle','--use-angle=d3d11','--ignore-gpu-blocklist','--no-sandbox']});
+const page=await browser.newPage();
+page.on('console',m=>{ if(m.type()==='error') console.log('[console.error]', m.text().slice(0,500), m.location()?.url||''); });
+page.on('pageerror',e=>console.log('[pageerror]', e.message.slice(0,800)));
+page.on('requestfailed',r=>console.log('[reqfailed]', r.url()));
+page.on('response',r=>{ if(r.status()>=400) console.log('[http]', r.status(), r.url()); });
+await page.goto(`http://127.0.0.1:${port}/index.html`,{waitUntil:'networkidle0'});
+await new Promise(r=>setTimeout(r,1500));
+console.log('ready=', await page.evaluate('window.__ready'));
+await browser.close(); server.close();

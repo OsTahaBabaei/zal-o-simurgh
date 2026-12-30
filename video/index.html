@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>زال و سیمرغ</title>
+<style>
+@font-face{font-family:'Vazirmatn';src:url('Vazirmatn-Black.woff2') format('woff2');font-weight:900;font-display:block}
+@font-face{font-family:'Vazirmatn';src:url('Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-display:block}
+html,body{margin:0;background:#000;overflow:hidden;width:1080px;height:1920px}
+#wrap{position:relative;width:1080px;height:1920px;overflow:hidden}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#g2d{pointer-events:none}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e8d9b0;font:900 44px Vazirmatn;background:#0a0a0e;z-index:9}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <canvas id="g2d" width="1080" height="1920"></canvas>
+  <div id="loading">آماده‌سازی…</div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
